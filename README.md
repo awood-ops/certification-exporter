@@ -45,7 +45,7 @@ playwright install
 # Add your Microsoft Learn transcript URLs to the urls list
 
 # 5. Run the exporter
-python get_certifications_playwright.py
+python scripts/get_certifications_playwright.py
 
 # 6. Check results
 # Output saved to certifications-output/active-certifications.csv

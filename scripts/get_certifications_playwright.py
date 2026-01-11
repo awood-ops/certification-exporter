@@ -6,11 +6,13 @@
 import asyncio
 from playwright.async_api import async_playwright
 import pandas as pd
+import os
+from pathlib import Path
 
 
 # List of transcript URLs
 urls = [
-    'https://learn.microsoft.com/en-us/users/blah-bla
+    'https://learn.microsoft.com/en-us/users/randomuser-1234/transcript/abcd1234'
     # Add more links here as needed
 ]
 
@@ -68,8 +70,14 @@ async def main():
         if all_data:
             headers = ['Name', 'Certification title', 'Certification number', 'Earned on', 'Expires on']
             df = pd.DataFrame(all_data, columns=headers)
-            df.to_csv('../certifications-output/active-certifications.csv', index=False)
-            print('Exported all active certifications to ../certifications-output/active-certifications.csv')
+            
+            # Create output directory if it doesn't exist
+            output_dir = Path('./output/certifications-output')
+            output_dir.mkdir(parents=True, exist_ok=True)
+            
+            output_file = output_dir / 'active-certifications.csv'
+            df.to_csv(output_file, index=False)
+            print(f'Exported all active certifications to {output_file}')
         else:
             print('No certification data found.')
 
